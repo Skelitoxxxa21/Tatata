@@ -1,0 +1,14 @@
+# Инициализация репозитория
+git init
+
+# Добавление всех файлов
+git add .
+
+# Фиксация
+git commit -m "Initial commit: реализация ConfigurationManager + диаграмма + сниппеты"
+
+# Привязка к удалённому репозиторию (например, GitHub)
+git remote add origin https://github.com/ваш_логин/ExamProject.git
+
+# Отправка
+git push -u origin main

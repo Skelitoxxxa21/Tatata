@@ -1,0 +1,19 @@
+# Создаём ветку develop (для разработки)
+git checkout -b develop
+
+# Создаём ветку feature/add-logging (для новой функциональности)
+git checkout -b feature/add-logging
+
+# Добавляем новый функционал в этой ветке
+# ... изменения ...
+
+git add .
+git commit -m "Добавлено логирование в ConfigurationManager"
+
+# Возврат в develop и слияние
+git checkout develop
+git merge feature/add-logging
+
+# Отправка веток на сервер
+git push -u origin develop
+git push -u origin feature/add-logging

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>Singleton</Title>
+      <Shortcut>singleton</Shortcut>
+      <Description>Создаёт класс-одиночку (Singleton)</Description>
+    </Header>
+    <Snippet>
+      <Code Language="csharp">
+        <![CDATA[public sealed class $ClassName$
+        {
+            private static readonly $ClassName$ _instance = new $ClassName$();
+            private $ClassName$() { }
+            public static $ClassName$ Instance => _instance;
+        }]]>
+      </Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

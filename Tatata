@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+// ========== Класс ConfigurationManager (Singleton) ==========
+public sealed class ConfigurationManager
+{
+    private static readonly ConfigurationManager _instance = new ConfigurationManager();
+    private Dictionary<string, string> _settings = new Dictionary<string, string>();
+
+    private ConfigurationManager()
+    {
+        LoadConfig();
+    }
+
+    public static ConfigurationManager Instance => _instance;
+
+    private void LoadConfig()
+    {
+        if (File.Exists("config.txt"))
+        {
+            foreach (var line in File.ReadAllLines("config.txt"))
+            {
+                var parts = line.Split('=');
+                if (parts.Length == 2)
+                    _settings[parts[0].Trim()] = parts[1].Trim();
+            }
+        }
+        else
+        {
+            // Настройки по умолчанию
+            _settings["Theme"] = "Light";
+            _settings["Language"] = "ru";
+            _settings["Timeout"] = "30";
+        }
+    }
+
+    public string Get(string key) => 
+        _settings.TryGetValue(key, out var value) ? value : null;
+
+    public T Get<T>(string key)
+    {
+        var val = Get(key);
+        return val == null ? default : (T)Convert.ChangeType(val, typeof(T));
+    }
+
+    public void Set(string key, string value)
+    {
+        _settings[key] = value;
+        File.WriteAllLines("config.txt", 
+            System.Linq.Enumerable.Select(_settings, kv => $"{kv.Key}={kv.Value}"));
+    }
+}
+
+// ========== ПРИМЕР ИСПОЛЬЗОВАНИЯ ==========
+class Program
+{
+    static void Main()
+    {
+        var config = ConfigurationManager.Instance;
+
+        // Читаем настройки
+        Console.WriteLine($"Theme: {config.Get("Theme")}");
+        Console.WriteLine($"Timeout: {config.Get<int>("Timeout")}");
+        Console.WriteLine($"Language: {config.Get("Language")}");
+
+        // Меняем настройку
+        config.Set("Theme", "Dark");
+        Console.WriteLine($"\nTheme изменён на: {config.Get("Theme")}");
+
+        // Проверка Singleton (всегда один экземпляр)
+        var config2 = ConfigurationManager.Instance;
+        Console.WriteLine($"\nОдин и тот же объект? {config == config2}");
+
+        Console.ReadKey();
+    }
+}
